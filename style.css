@@ -1,0 +1,332 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #02010a;
+    color: white;
+    font-family: Georgia, serif;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.universo {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    overflow: hidden;
+    perspective: 1200px;
+    touch-action: pan-y;
+
+    background:
+        radial-gradient(ellipse at center, rgba(65, 15, 100, 0.25), transparent 65%),
+        linear-gradient(rgba(4, 0, 20, 0.2), rgba(2, 0, 12, 0.45)),
+        url("universo.jpg") center center / cover no-repeat;
+}
+
+/* Estrellas */
+#espacio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Galaxia central */
+    .galaxia {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: min(75vw, 540px);
+    height: min(75vw, 540px);
+    transform: translate(-50%, -50%);
+    background: url("galaxia.png") center / contain no-repeat;
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 2;
+    animation: girarGalaxia 45s linear infinite;
+}
+
+@keyframes girarGalaxia {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+/* Encabezado */
+header {
+    position: absolute;
+    top: 5%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+}
+
+header h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: #ffd0f2;
+    letter-spacing: 5px;
+    text-shadow:
+        0 0 8px #ff8bd8,
+        0 0 20px #ff00b7,
+        0 0 40px #a000ff;
+}
+
+header p {
+    margin-top: 12px;
+    color: #f8dafa;
+    font-size: clamp(12px, 2vw, 15px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #ff5acb;
+}
+
+/* Escena */
+.escena {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Mensaje central */
+.titulo-amor {
+    position: absolute;
+    top: 39%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(28px, 5vw, 42px);
+    font-style: italic;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+    text-shadow:
+        0 0 10px white,
+        0 0 25px #ff72d2,
+        0 0 45px #ff00b7;
+    animation: latido 2s infinite;
+}
+
+/* Fotografías */
+.foto {
+    position: absolute;
+    width: clamp(100px, 14vw, 145px);
+    padding: 9px 9px 12px;
+    background: linear-gradient(145deg, #fff, #f5e9f5);
+    border: 1px solid rgba(255, 190, 240, 0.9);
+    border-radius: 8px;
+    box-shadow:
+        0 0 15px rgba(255, 100, 220, 0.45),
+        0 0 35px rgba(180, 70, 255, 0.25);
+    text-align: center;
+    animation: flotar 6s ease-in-out infinite;
+    transition: box-shadow 0.3s, filter 0.3s;
+}
+
+.foto:hover {
+    box-shadow:
+        0 0 25px #ff65d5,
+        0 0 50px #a64dff;
+    filter: brightness(1.08);
+}
+
+.foto img {
+    width: 100%;
+    height: clamp(85px, 12vw, 125px);
+    object-fit: cover;
+    display: block;
+    border-radius: 3px;
+}
+
+.foto span {
+    display: block;
+    color: #432344;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+/* Posiciones de las fotos */
+.foto1 {
+    top: 27%;
+    left: 10%;
+    transform: rotate(-7deg);
+}
+
+.foto2 {
+    top: 27%;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+.foto3 {
+    top: 61%;
+    left: 15%;
+    animation-delay: 2.5s;
+}
+
+.foto4 {
+    top: 61%;
+    right: 15%;
+    animation-delay: 3.5s;
+}
+
+/* Frases románticas */
+.frase {
+    position: absolute;
+    font-size: clamp(11px, 1.8vw, 15px);
+    color: #ffe5fa;
+    text-shadow:
+        0 0 8px #ff45c8,
+        0 0 18px #b900ff;
+    animation: aparecer 3s infinite alternate;
+}
+
+.frase1 {
+    top: 43%;
+    left: 5%;
+}
+
+.frase2 {
+    top: 43%;
+    right: 5%;
+}
+
+.frase3 {
+    top: 80%;
+    left: 10%;
+}
+
+.frase4 {
+    top: 80%;
+    right: 10%;
+}
+
+/* Pie de página */
+footer {
+    position: absolute;
+    bottom: 4%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+    padding: 0 15px;
+}
+
+footer p {
+    color: #ffd0f2;
+    font-size: clamp(12px, 2vw, 16px);
+    text-shadow: 0 0 12px #ff00a8;
+}
+
+/* Animaciones */
+@keyframes latido {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        margin-top: 0;
+    }
+    50% {
+        margin-top: -15px;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0.45;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    .universo {
+        min-height: 600px;
+    }
+
+    header {
+        top: 5%;
+    }
+
+    .galaxia {
+        width: 95vw;
+        height: 95vw;
+        top: 53%;
+    }
+
+    .foto {
+        width: 95px;
+        padding: 6px;
+    }
+
+    .foto img {
+        height: 75px;
+    }
+
+    .foto1 {
+        top: 24%;
+        left: 5%;
+    }
+
+    .foto2 {
+        top: 24%;
+        right: 5%;
+    }
+
+    .foto3 {
+        top: 65%;
+        left: 5%;
+    }
+
+    .foto4 {
+        top: 65%;
+        right: 5%;
+    }
+
+    .titulo-amor {
+        top: 46%;
+    }
+
+    .frase {
+        font-size: 10px;
+    }
+
+    .frase1 {
+        top: 39%;
+        left: 4%;
+    }
+
+    .frase2 {
+        top: 39%;
+        right: 4%;
+    }
+
+    .frase3, .frase4 {
+        display: none;
+    }
+
+    footer {
+        bottom: 2%;
+    }
+}
